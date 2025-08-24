@@ -1,36 +1,161 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pomodoro Timer
+
+A beautiful and functional Pomodoro timer built with Next.js 15+ and Tailwind CSS.
+
+## Features
+
+### ✅ Implemented
+
+- **Timer Display**: Circular progress indicator with session-specific colors
+- **Timer Controls**: Play/pause, reset, and skip functionality
+- **Session Management**: Automatic progression through work and break sessions
+- **Dark/Light Theme**: Toggle between dark and light modes
+- **Progress Tracking**: Visual dots showing session progress
+- **Statistics**: Track completed pomodoros and session types
+- **Keyboard Shortcuts**:
+  - `Spacebar` - Start/pause timer
+  - `R` - Reset timer
+  - `S` - Skip current session
+- **Notifications**: Browser notifications when sessions complete
+- **Responsive Design**: Works on desktop and mobile devices
+- **Page Title Updates**: Shows remaining time in browser tab
+
+### 🚧 In Progress
+
+- Settings modal for customizing timer durations
+- Task management system
+- PWA support
+
+## Technology Stack
+
+- **Framework**: Next.js 15+ with App Router
+- **Frontend**: React 19+ with TypeScript 5+
+- **Styling**: Tailwind CSS with custom design system
+- **State Management**: Zustand with localStorage persistence
+- **Icons**: Lucide React
+- **Build Tool**: Turbopack
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+   ```bash
+   npm install
+   ```
+
+2. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+3. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+## Architecture
+
+### Component Structure
+
+```text
+src/
+├── components/
+│   ├── ui/
+│   │   └── Button.tsx          # Reusable button component
+│   ├── timer/
+│   │   ├── TimerDisplay.tsx    # Circular progress timer
+│   │   ├── TimerControls.tsx   # Play/pause/reset/skip controls
+│   │   ├── SessionTypeIndicator.tsx # Progress dots and stats
+│   │   └── PomodoroTimer.tsx   # Main timer orchestrator
+│   └── layout/
+│       └── Header.tsx          # App header with theme toggle
+├── stores/
+│   ├── timer-store.ts          # Timer state management
+│   └── settings-store.ts       # App settings
+├── types/
+│   └── index.ts               # TypeScript type definitions
+└── utils/
+    ├── cn.ts                  # Class name utilities
+    ├── time.ts               # Time formatting utilities
+    └── notifications.ts       # Browser notification helpers
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### State Management
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Timer Store**: Manages timer state, session progression, and controls
+- **Settings Store**: Handles user preferences and timer durations
+- **Persistence**: All state is automatically saved to localStorage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Design System
 
-## Learn More
+- **Colors**: Session-specific color schemes (red for work, green for short break, blue for long break)
+- **Typography**: Inter font with responsive sizing
+- **Spacing**: Consistent spacing scale using Tailwind
+- **Animations**: Smooth transitions and hover effects
 
-To learn more about Next.js, take a look at the following resources:
+## Customization
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Timer Durations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Default durations (customizable via settings):
 
-## Deploy on Vercel
+- Work sessions: 25 minutes
+- Short breaks: 5 minutes
+- Long breaks: 15 minutes
+- Long break interval: Every 4 sessions
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Theme Colors
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app automatically adapts colors based on session type:
+
+- **Work sessions**: Red theme (`bg-red-500`, `text-red-600`)
+- **Short breaks**: Green theme (`bg-green-500`, `text-green-600`)
+- **Long breaks**: Blue theme (`bg-blue-500`, `text-blue-600`)
+
+## Keyboard Shortcuts
+
+| Key     | Action                |
+| ------- | --------------------- |
+| `Space` | Start/pause timer     |
+| `R`     | Reset current session |
+| `S`     | Skip to next session  |
+
+## Browser Support
+
+- Modern browsers with ES2020+ support
+- Progressive Web App features (planned)
+- Notification API support for session alerts
+
+## Performance
+
+- **Bundle Size**: Main bundle ~16kB, First Load JS ~129kB
+- **Core Web Vitals**: Optimized for LCP, CLS, and INP
+- **Server Components**: Leverages Next.js server components where possible
+- **Type Safety**: 100% TypeScript coverage with strict mode
+
+## Development
+
+### Build Commands
+
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run start    # Start production server
+npm run lint     # Run ESLint
+```
+
+### Type Checking
+
+```bash
+npm run type-check  # Run TypeScript compiler
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and type checking
+5. Submit a pull request
+
+## License
+
+MIT License - see LICENSE file for details
